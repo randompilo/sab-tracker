@@ -206,7 +206,7 @@ export function MutationMatrix({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
               <Button variant="ghost"
                 type="button"
                 onClick={() => setPickedMutation(null)}
@@ -297,7 +297,7 @@ export function MutationMatrix({
                 className="h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/15"
               />
             </label>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
               {visibleTraits.map((trait) => {
                 const selected = pickedTraits.includes(trait.name);
                 return (
