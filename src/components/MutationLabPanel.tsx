@@ -1,6 +1,6 @@
-
 import { useMemo, useState } from "react";
 import { Activity, ArrowDownUp, Search, Sparkles, TrendingUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { MutationMatrix } from "@/components/MutationMatrix";
 import { UNITS } from "@/lib/codex-data";
 import { money } from "@/lib/mutations";
@@ -8,12 +8,6 @@ import { money } from "@/lib/mutations";
 type Unit = (typeof UNITS)[number];
 
 const RARITIES = ["All", "OG", "Secret", "Brainrot God", "Limited", "Mythic", "Legendary", "Epic", "Rare", "Common", "Unknown"];
-const RARITY_STYLES: Record<string, string> = {
-  OG: "border-amber-400/40 bg-amber-400/10 text-amber-300",
-  Secret: "border-violet-400/40 bg-violet-400/10 text-violet-300",
-  "Brainrot God": "border-primary/40 bg-primary/10 text-primary",
-  Limited: "border-rose-400/40 bg-rose-400/10 text-rose-300",
-};
 
 function incomeOf(unit: Unit): number {
   return Number.isFinite(unit[3]) && unit[3] > 0 ? unit[3] : 0;
@@ -53,24 +47,23 @@ export function MutationLabPanel({ initialUnitName = "" }: { initialUnitName?: s
 
   return (
     <section className="space-y-5" aria-label="Mutation and trait lab">
-      <header className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/15 via-card to-card p-5 shadow-sm sm:p-7">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
+      <header className="border-b border-border pb-5">
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background/60 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
-              <Sparkles className="h-3.5 w-3.5" /> Build · compare · calculate
+              <Sparkles className="h-3.5 w-3.5" /> Mutation Lab
             </div>
-            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Mutation &amp; Trait Lab</h2>
+            <h2 className="mt-3 text-2xl font-black tracking-normal sm:text-3xl">Mutation &amp; Trait Lab</h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Choose a Brainrot, select one mutation and stack traits. The result updates as you make selections—no dragging required.
+              
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:min-w-[270px]">
-            <div className="rounded-2xl border border-border/70 bg-background/65 p-3">
+            <div className="rounded-lg border border-border/70 bg-background/65 p-3">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Roster entries</p>
               <p className="mt-1 font-mono text-2xl font-bold">{UNITS.length.toLocaleString("en-US")}</p>
             </div>
-            <div className="rounded-2xl border border-border/70 bg-background/65 p-3">
+            <div className="rounded-lg border border-border/70 bg-background/65 p-3">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Income known</p>
               <p className="mt-1 font-mono text-2xl font-bold">{knownCount.toLocaleString("en-US")}</p>
             </div>
@@ -79,12 +72,12 @@ export function MutationLabPanel({ initialUnitName = "" }: { initialUnitName?: s
       </header>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.5fr)]">
-        <section className="surface min-w-0 space-y-4 p-4 sm:p-5" aria-label="Choose a Brainrot">
+        <section className="min-w-0 space-y-4 xl:border-r xl:border-border xl:pr-5" aria-label="Choose a Brainrot">
           <div className="flex items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary"><Search className="h-4 w-4" /></div>
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-primary/10 text-primary"><Search className="h-4 w-4" /></div>
             <div>
               <h3 className="font-bold">Choose your Brainrot</h3>
-              <p className="text-xs text-muted-foreground">Search the roster or select a rarity.</p>
+              <p className="text-xs text-muted-foreground">Brainrot roster</p>
             </div>
           </div>
 
@@ -96,21 +89,21 @@ export function MutationLabPanel({ initialUnitName = "" }: { initialUnitName?: s
               value={search}
               onChange={(event) => setSearch(event.currentTarget.value)}
               placeholder="Search Brainrot names..."
-              className="h-11 w-full rounded-xl border border-input bg-background pl-9 pr-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="h-11 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </label>
 
           <div className="flex flex-wrap gap-1.5">
             {RARITIES.map((item) => (
-              <button
+              <Button variant="ghost"
                 type="button"
                 key={item}
                 onClick={() => setRarity(item)}
                 aria-pressed={rarity === item}
-                className={`rounded-full px-2.5 py-1 text-[10px] font-semibold transition ${rarity === item ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-accent"}`}
+                className={`h-auto rounded-md px-2.5 py-1 text-[10px] font-semibold transition ${rarity === item ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-accent"}`}
               >
                 {item}
-              </button>
+              </Button>
             ))}
           </div>
 
@@ -124,7 +117,7 @@ export function MutationLabPanel({ initialUnitName = "" }: { initialUnitName?: s
             <select
               value={selectedUnit?.[0] ?? ""}
               onChange={(event) => setSelectedName(event.currentTarget.value)}
-              className="h-12 w-full rounded-xl border border-input bg-background px-3 text-sm font-semibold text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="h-12 w-full rounded-lg border border-input bg-background px-3 text-sm font-semibold text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
             >
               {selectUnits.map((unit) => (
                 <option key={unit[0]} value={unit[0]}>
@@ -134,12 +127,12 @@ export function MutationLabPanel({ initialUnitName = "" }: { initialUnitName?: s
             </select>
           </label>
 
-          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
+          <div className="rounded-lg border border-primary/20 bg-primary/5 p-4">
             {selectedUnit ? (
               <>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h4 className="text-lg font-extrabold leading-tight">{selectedUnit[0]}</h4>
-                  <span className={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase ${RARITY_STYLES[selectedUnit[1]] ?? "border-border bg-secondary text-muted-foreground"}`}>{selectedUnit[1]}</span>
+                  <span className="rounded-md border border-border bg-secondary px-2.5 py-1 text-[10px] font-bold uppercase text-secondary-foreground">{selectedUnit[1]}</span>
                 </div>
                 <div className="mt-3 flex items-end justify-between gap-3">
                   <div>

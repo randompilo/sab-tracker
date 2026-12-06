@@ -44,3 +44,5 @@ use the editor.
 
 - Riddle slots bind stats and reskins to each named unit span and expose an ordered breakdown; prevents cross-clue field contamination and supports client-local solving.
 - Correction submission UUIDs are private status-only capability receipts stored on the submitting browser; never list private questions or permit approval through public endpoints.
+
+- The standalone Mutation Lab lives directly in `src/components` and reuses `MutationMatrix`; keeps Codex and lab calculations consistent without duplicate calculators.

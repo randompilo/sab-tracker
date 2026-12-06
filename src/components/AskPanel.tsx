@@ -12,7 +12,7 @@ export function AskPanel() {
   const ask = useServerFn(askGemini);
   const submit = useServerFn(submitAnswerCorrection);
   const tracker = useRef(new RepeatTracker());
-  const [mode, setMode] = useState<"riddle" | "ask">("riddle");
+  const [mode, setMode] = useState<"riddle" | "ask">("ask");
   const [view, setView] = useState<"solve" | "suggestions">("solve");
   const [prompt, setPrompt] = useState("");
   const [answeredQuestion, setAnsweredQuestion] = useState("");
@@ -53,8 +53,8 @@ export function AskPanel() {
   const presets = mode === "riddle" ? ["my name cat name and favorite tacos", "my name kitsunes money per sec and dug dug dug reskin new", "favorite brainrot and my name"] : ["What is Meowl's income?", "Any active codes?", "What's the newest update?"];
   return <section className="min-w-0 space-y-5 py-4">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex items-center gap-3"><Puzzle className="h-7 w-7 text-primary" /><div><h2 className="text-xl font-bold">Riddler</h2><span className="text-xs text-muted-foreground">Sammy AI</span></div></div>
-      <Button variant={view === "suggestions" ? "secondary" : "ghost"} size="sm" onClick={() => setView(view === "solve" ? "suggestions" : "solve")}><MessageSquare />{view === "solve" ? "My corrections" : "Back to Riddler"}</Button>
+      <div className="flex items-center gap-3"><Bot className="h-7 w-7 text-primary" /><div><h2 className="text-xl font-bold">{mode === "ask" ? "Ask Sammy" : "Riddler"}</h2><span className="text-xs text-muted-foreground">Sammy AI</span></div></div>
+      <Button variant={view === "suggestions" ? "secondary" : "ghost"} size="sm" onClick={() => setView(view === "solve" ? "suggestions" : "solve")}><MessageSquare />{view === "solve" ? "My corrections" : "Back to questions"}</Button>
     </div>
     {view === "suggestions" ? <CorrectionSuggestions /> : <>
       <div className="flex gap-1 border-b border-border pb-2" role="group" aria-label="Answer mode">

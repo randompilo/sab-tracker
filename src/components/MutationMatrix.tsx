@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { MUTATIONS, TRAITS, money } from "@/lib/mutations";
 import { existsForWithAdditional as existsFor } from "@/lib/mutation-exists-additional";
 
@@ -36,7 +37,7 @@ function SectionHeading({
     <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
       <div className="min-w-0">
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">{eyebrow}</p>
-        <h3 className="mt-0.5 text-base font-bold tracking-tight text-foreground sm:text-lg">{title}</h3>
+        <h3 className="mt-0.5 text-base font-bold tracking-normal text-foreground sm:text-lg">{title}</h3>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{description}</p>
       </div>
       {count != null && (
@@ -126,36 +127,36 @@ export function MutationMatrix({
 
   const shellClass = inline
     ? "w-full min-w-0 space-y-5"
-    : "mt-3 w-full min-w-0 space-y-5 rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-5";
+    : "mt-3 w-full min-w-0 space-y-5 rounded-lg border border-border bg-card p-3 shadow-sm sm:p-5";
 
   return (
     <section className={shellClass} aria-label="Mutation and trait income calculator">
       <header className="flex flex-col gap-3 border-b border-border/70 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-lg text-primary" aria-hidden="true">✦</span>
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-lg text-primary" aria-hidden="true">✦</span>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Income builder</p>
-              <h2 className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">Mutation &amp; Trait Lab</h2>
+              <h2 className="text-lg font-extrabold tracking-normal text-foreground sm:text-xl">Mutation &amp; Trait Lab</h2>
             </div>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            {unitName ? `${unitName} · ` : "Selected Brainrot · "}Choose one mutation and any traits to calculate income.
+            {unitName ? `${unitName} · ` : "Selected Brainrot · "}Income per second
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-          <div className="rounded-xl border border-border bg-background px-3 py-2">
+          <div className="rounded-lg border border-border bg-background px-3 py-2">
             <p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Base income</p>
             <p className="font-mono text-sm font-bold text-foreground">{money(safeIncome)}<span className="ml-1 text-[10px] font-medium text-muted-foreground">/s</span></p>
           </div>
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={clearSelections}
             disabled={!pickedMutation && pickedTraits.length === 0}
-            className="rounded-xl border border-border bg-background px-3 py-2 text-xs font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+            className="h-auto rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
           >
             Reset selections
-          </button>
+          </Button>
         </div>
       </header>
 
@@ -165,7 +166,7 @@ export function MutationMatrix({
             <SectionHeading
               eyebrow="Step 1 · Choose one"
               title="Mutation"
-              description="Select one mutation. Choose None to use the Brainrot's base multiplier."
+              description=""
               count={MUTATIONS.length}
             />
 
@@ -178,17 +179,17 @@ export function MutationMatrix({
                   value={mutationSearch}
                   onChange={(event) => setMutationSearch(event.currentTarget.value)}
                   placeholder="Search mutations or sources..."
-                  className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  className="h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/15"
                 />
               </label>
-              <div className="flex max-w-full gap-1 overflow-x-auto rounded-xl border border-border bg-background p-1" aria-label="Filter mutations">
+              <div className="flex max-w-full flex-wrap gap-1 rounded-lg border border-border bg-background p-1" aria-label="Filter mutations">
                 {([
                   ["all", "All"],
                   ["permanent", "Permanent"],
                   ["event", "Event"],
                   ["unconfirmed", "Unconfirmed"],
                 ] as [MutationFilter, string][]).map(([value, label]) => (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     key={value}
                     onClick={() => setMutationFilter(value)}
@@ -200,17 +201,17 @@ export function MutationMatrix({
                     }`}
                   >
                     {label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setPickedMutation(null)}
                 aria-pressed={pickedMutation === null}
-                className={`group min-h-[88px] rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`group h-auto min-h-[100px] flex-col items-stretch justify-start whitespace-normal rounded-lg border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   pickedMutation === null
                     ? "border-primary bg-primary/10 ring-1 ring-primary/40"
                     : "border-border bg-background hover:border-primary/50 hover:bg-secondary/60"
@@ -222,7 +223,7 @@ export function MutationMatrix({
                 </span>
                 <span className="mt-3 block font-mono text-lg font-extrabold text-foreground">1×</span>
                 <span className="mt-0.5 block text-[10px] text-muted-foreground">Base multiplier</span>
-              </button>
+              </Button>
 
               {visibleMutations.map((mutation) => {
                 const selected = pickedMutation === mutation.name;
@@ -233,20 +234,20 @@ export function MutationMatrix({
                     ? `~${formatMultiplier(mutation.reported)}`
                     : "Unknown";
                 return (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     key={mutation.name}
                     onClick={() => setPickedMutation(selected ? null : mutation.name)}
                     aria-pressed={selected}
                     title={mutation.note}
-                    className={`group min-h-[88px] rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    className={`group h-auto min-h-[100px] flex-col items-stretch justify-start whitespace-normal rounded-lg border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       selected
                         ? "border-primary bg-primary/10 ring-1 ring-primary/40"
                         : "border-border bg-background hover:border-primary/50 hover:bg-secondary/60"
                     }`}
                   >
                     <span className="flex items-start justify-between gap-2">
-                      <span className="min-w-0 truncate text-xs font-bold text-foreground">{mutation.name}</span>
+                      <span className="min-w-0 break-words text-sm font-bold text-foreground">{mutation.name}</span>
                       <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border text-transparent"}`}>✓</span>
                     </span>
                     <span className={`mt-3 block font-mono text-lg font-extrabold ${multiplier == null ? "text-muted-foreground" : valueTone(multiplier, null)}`}>
@@ -255,22 +256,22 @@ export function MutationMatrix({
                     <span className="mt-0.5 block truncate text-[10px] capitalize text-muted-foreground">
                       {mutation.tag === "unconfirmed" ? "Community estimate" : mutation.tag}
                     </span>
-                  </button>
+                  </Button>
                 );
               })}
             </div>
             {visibleMutations.length === 0 && (
-              <p className="rounded-xl border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">No mutations match that search.</p>
+              <p className="rounded-lg border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">No mutations match that search.</p>
             )}
             {selectedMutation && (
-              <div className="mt-3 rounded-xl border border-border bg-secondary/40 p-3">
+              <div className="mt-3 rounded-lg border border-border bg-secondary/40 p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-xs font-bold text-foreground">{selectedMutation.name}</p>
                   <span className="rounded-full bg-background px-2 py-1 text-[10px] font-semibold capitalize text-muted-foreground">{selectedMutation.tag}</span>
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{selectedMutation.note}</p>
                 {selectedMutation.multiplier == null && (
-                  <p className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
+                  <p className="mt-2 rounded-lg border border-border bg-secondary px-2.5 py-2 text-[11px] leading-relaxed text-muted-foreground">
                     This multiplier is unpublished. {selectedMutation.reported != null ? `${formatMultiplier(selectedMutation.reported)} is community-reported and shown as an estimate only.` : "A combined confirmed income cannot be calculated."}
                   </p>
                 )}
@@ -282,7 +283,7 @@ export function MutationMatrix({
             <SectionHeading
               eyebrow="Step 2 · Choose any number"
               title="Traits"
-              description="Tap traits to add or remove them. Multiple traits can be selected together."
+              description=""
               count={TRAITS.length}
             />
             <label className="relative mb-3 block">
@@ -293,20 +294,20 @@ export function MutationMatrix({
                 value={traitSearch}
                 onChange={(event) => setTraitSearch(event.currentTarget.value)}
                 placeholder="Search traits or how to obtain them..."
-                className="h-10 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/15"
+                className="h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/15"
               />
             </label>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {visibleTraits.map((trait) => {
                 const selected = pickedTraits.includes(trait.name);
                 return (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     key={trait.name}
                     onClick={() => toggleTrait(trait.name)}
                     aria-pressed={selected}
                     title={trait.source}
-                    className={`flex min-h-[70px] items-center gap-2 rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    className={`flex h-auto min-h-[80px] whitespace-normal items-center gap-2 rounded-lg border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       selected
                         ? "border-primary bg-primary/10 ring-1 ring-primary/30"
                         : "border-border bg-background hover:border-primary/50 hover:bg-secondary/60"
@@ -314,21 +315,21 @@ export function MutationMatrix({
                   >
                     <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-[11px] ${selected ? "border-primary bg-primary text-primary-foreground" : "border-border text-transparent"}`}>✓</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-bold text-foreground">{trait.name}</span>
+                      <span className="block break-words text-sm font-bold text-foreground">{trait.name}</span>
                       <span className="mt-1 block font-mono text-[11px] font-semibold text-primary">+{formatMultiplier(trait.multiplier)}</span>
                     </span>
-                  </button>
+                  </Button>
                 );
               })}
             </div>
             {visibleTraits.length === 0 && (
-              <p className="rounded-xl border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">No traits match that search.</p>
+              <p className="rounded-lg border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">No traits match that search.</p>
             )}
             {pickedTraits.length > 0 && (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Selected:</span>
                 {selectedTraitDefs.map((trait) => (
-                  <button
+                  <Button variant="ghost"
                     type="button"
                     key={trait.name}
                     onClick={() => toggleTrait(trait.name)}
@@ -336,12 +337,12 @@ export function MutationMatrix({
                     title={`Remove ${trait.name}`}
                   >
                     {trait.name}<span className="font-mono text-primary">+{formatMultiplier(trait.multiplier)}</span><span aria-hidden="true">×</span>
-                  </button>
+                  </Button>
                 ))}
               </div>
             )}
             {pickedTraits.includes("Sleepy") && (
-              <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
+              <p className="mt-3 rounded-lg border border-border bg-secondary px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
                 Sleepy is marked harmful in your data. Its 0.5× value is included using the configured additive stacking formula; verify this interaction against the live game before relying on the result.
               </p>
             )}
@@ -349,11 +350,11 @@ export function MutationMatrix({
         </div>
 
         <aside className="min-w-0 lg:sticky lg:top-4 lg:self-start">
-          <div className="overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-b from-primary/10 via-card to-card shadow-sm">
+          <div className="overflow-hidden rounded-lg border border-primary/25 bg-gradient-to-b from-primary/10 via-card to-card shadow-sm">
             <div className="border-b border-primary/15 p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Live calculation</p>
               <h3 className="mt-1 text-base font-extrabold text-foreground">Your income result</h3>
-              <p className="mt-1 text-xs text-muted-foreground">Updates automatically as you select options.</p>
+              <p className="mt-1 text-xs text-muted-foreground">Per second</p>
             </div>
             <div className="space-y-4 p-4">
               <div>
@@ -374,23 +375,23 @@ export function MutationMatrix({
                   {pickedTraits.length ? `${pickedTraits.length} selected · +${formatMultiplier(traitTotal)}` : "None · +0×"}
                 </p>
               </div>
-              <div className="rounded-xl border border-border bg-background/80 p-3">
+              <div className="rounded-lg border border-border bg-background/80 p-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{confirmedIncome != null ? "Calculated income" : estimatedIncome != null ? "Estimated income only" : "Income unavailable"}</p>
                 {confirmedIncome != null ? (
                   <>
-                    <p className="mt-1 break-words font-mono text-2xl font-black tracking-tight text-primary sm:text-3xl">{money(confirmedIncome)}<span className="ml-1 text-xs font-semibold text-muted-foreground">/s</span></p>
-                    <p className="mt-1 text-[11px] text-muted-foreground">{formatMultiplier(confirmedTotalMultiplier!)} total multiplier</p>
+                    <p className="mt-1 break-words font-mono text-2xl font-black tracking-normal text-primary sm:text-3xl">{money(confirmedIncome)}<span className="ml-1 text-xs font-semibold text-muted-foreground">/s</span></p>
+                    <p className="mt-1 text-[11px] text-muted-foreground">{formatMultiplier(confirmedTotalMultiplier ?? 1)} total multiplier</p>
                   </>
                 ) : estimatedIncome != null ? (
                   <>
-                    <p className="mt-1 break-words font-mono text-2xl font-black tracking-tight text-amber-600 dark:text-amber-300 sm:text-3xl">~{money(estimatedIncome)}<span className="ml-1 text-xs font-semibold text-muted-foreground">/s</span></p>
-                    <p className="mt-1 text-[11px] text-amber-700 dark:text-amber-300">Uses an unconfirmed community multiplier. Not an official value.</p>
+                    <p className="mt-1 break-words font-mono text-2xl font-black tracking-normal text-muted-foreground sm:text-3xl">~{money(estimatedIncome)}<span className="ml-1 text-xs font-semibold text-muted-foreground">/s</span></p>
+                    <p className="mt-1 text-[11px] text-muted-foreground">Uses an unconfirmed community multiplier. Not an official value.</p>
                   </>
                 ) : (
                   <p className="mt-2 text-sm font-semibold text-muted-foreground">Cannot calculate a reliable total until the mutation multiplier is published.</p>
                 )}
               </div>
-              <div className="rounded-xl bg-secondary/60 p-3">
+              <div className="rounded-lg bg-secondary/60 p-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Formula</p>
                 <p className="mt-1 font-mono text-xs leading-relaxed text-foreground">
                   {money(safeIncome)} × ({selectedMutation?.multiplier != null
@@ -436,18 +437,18 @@ export function MutationToggle({
 
   return (
     <div className="mt-2 w-full min-w-0">
-      <button
+      <Button variant="ghost"
         type="button"
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-secondary/50 px-3 py-3 text-left transition hover:border-primary/40 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-4"
+        className="flex h-auto w-full whitespace-normal items-center justify-between gap-3 rounded-lg border border-border bg-secondary/50 px-3 py-3 text-left transition hover:border-primary/40 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-4"
       >
         <span className="min-w-0">
           <span className="block text-sm font-bold text-foreground">Mutation &amp; Trait Lab</span>
           <span className="mt-0.5 block text-[11px] text-muted-foreground">Explore {MUTATIONS.length} mutations and {TRAITS.length} traits · calculate combined income</span>
         </span>
         <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-background font-bold text-primary transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true">⌄</span>
-      </button>
+      </Button>
       {open && <div className="pt-3"><MutationMatrix perSec={perSec} unitName={unitName} /></div>}
     </div>
   );

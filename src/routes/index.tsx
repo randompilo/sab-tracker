@@ -152,10 +152,10 @@ function Home() {
 
       <div className="sticky top-0 z-30 border-b border-border bg-background/90 px-4 backdrop-blur-xl sm:px-5">
         <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 py-3">
-          <button type="button" onClick={goToAsk} className="flex min-w-0 items-center gap-2 text-left text-base font-bold tracking-tight">
+          <Button variant="ghost" type="button" onClick={goToAsk} className="flex h-auto min-w-0 items-center gap-2 p-0 text-left text-base font-bold tracking-tight">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary"><Zap className="h-5 w-5" /></span>
             <span className="truncate font-display text-sm sm:text-base">{BRAND.name}</span>
-          </button>
+          </Button>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Button variant="ghost" size="sm" onClick={goToAsk} className="gap-1.5"><Bot className="h-4 w-4" /><span className="hidden sm:inline">Ask Sammy</span></Button>
             <ThemeToggle />
@@ -170,12 +170,12 @@ function Home() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-primary"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" /> Your SAB co-pilot</div>
-              <h1 className="mt-1 text-3xl font-black tracking-tight sm:text-4xl">Ask Sammy anything.</h1>
+              <h1 className="mt-1 text-3xl font-black tracking-normal sm:text-4xl">{BRAND.name}</h1>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">Identify Brainrots, check incomes, discover Lucky Block drops, solve riddles and explore game updates.</p>
             </div>
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-primary"><Bot className="h-3.5 w-3.5" /> Ask Sammy AI</span>
           </div>
-          <div className="rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card p-2 shadow-[0_14px_55px_hsl(var(--primary)/0.07)] sm:p-3">
+          <div className="border-y border-border">
             <AskPanel />
           </div>
         </section>
@@ -208,7 +208,7 @@ function Home() {
           <section className="surface rounded-2xl p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-primary"><span className="rounded-full bg-primary px-2 py-1 text-[9px] text-primary-foreground">Latest</span> Update #{latest.n} · {latest.date}</div>
-              <button type="button" onClick={() => setTab("updates")} className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">All updates <ArrowUpRight className="h-3.5 w-3.5" /></button>
+              <Button variant="ghost" type="button" onClick={() => setTab("updates")} className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline">All updates <ArrowUpRight className="h-3.5 w-3.5" /></Button>
             </div>
             <h2 className="mt-2 text-xl font-black tracking-tight">{latest.title}</h2>
             <ul className="mt-3 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
@@ -223,7 +223,7 @@ function Home() {
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Explore the tracker</p>
-              <h2 className="text-2xl font-black tracking-tight">Everything else, right below.</h2>
+              <h2 className="text-2xl font-black tracking-tight">Game tools & data</h2>
             </div>
             <p className="text-xs text-muted-foreground">Choose a section to explore the game database.</p>
           </div>
@@ -233,16 +233,16 @@ function Home() {
               const Icon = item.icon;
               const active = tab === item.id;
               return (
-                <button
+                <Button variant="ghost"
                   type="button"
                   key={item.id}
                   aria-pressed={active}
                   onClick={() => setTab(item.id)}
-                  className={`group flex min-h-[76px] min-w-0 items-center gap-3 rounded-2xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-4 ${active ? "border-primary/45 bg-primary/10 shadow-sm" : "border-border bg-card/70 hover:border-primary/30 hover:bg-secondary/60"}`}
+                  className={`group flex h-auto min-h-[76px] whitespace-normal min-w-0 items-center gap-3 rounded-2xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-4 ${active ? "border-primary/45 bg-primary/10 shadow-sm" : "border-border bg-card/70 hover:border-primary/30 hover:bg-secondary/60"}`}
                 >
                   <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${active ? "bg-primary text-primary-foreground" : "bg-secondary text-primary group-hover:bg-primary/10"}`}><Icon className="h-4 w-4" /></span>
-                  <span className="min-w-0"><span className={`block truncate text-xs font-extrabold sm:text-sm ${active ? "text-primary" : "text-foreground"}`}>{item.label}</span><span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{item.description}</span></span>
-                </button>
+                  <span className="min-w-0"><span className={`block break-words text-xs font-extrabold sm:text-sm ${active ? "text-primary" : "text-foreground"}`}>{item.label}</span><span className="mt-0.5 block break-words text-[10px] text-muted-foreground">{item.description}</span></span>
+                </Button>
               );
             })}
           </nav>
