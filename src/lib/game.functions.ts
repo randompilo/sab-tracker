@@ -436,18 +436,6 @@ async function generateAiContent(
   });
   return response.choices[0]?.message?.content ?? "";
 }
-
-async function generateAiContentShared(key: string | null, factory: () => Promise<string>): Promise<string> {
-
-  const response = await generateChatCompletion({
-    model: "google/gemini-3.8-flash",
-    ...(needsSearch ? { tools: [{ type: "google_search" }] } : {}),
-    messages,
-  });
-  return response.choices[0]?.message?.content ?? "";
-}
-
-
 async function generateAiContentShared(key: string | null, factory: () => Promise<string>): Promise<string> {
   if (!key) return factory();
   const existing = aiInFlight.get(key);
