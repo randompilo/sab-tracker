@@ -365,6 +365,52 @@ async function generateAiContent(
   history: { role: "user" | "assistant"; content: string }[],
   needsSearch: boolean,
 ): Promise<string> {
+  const apiKey = process.env.GEMINI_API_KEY;
+
+  // 1. Direct free Google AI Studio call if GEMINI_API_KEY is configured:
+  if (apiKey) {
+    const contents: Array<{ role: string; parts: Array<{ text: string }> }> = [];
+
+    for (const item of history) {
+      contents.push({
+        role: item.role === "assistant" ? "model" : "user",
+        parts: [{ text: item.content }],
+      });
+    }
+    contents.push({
+      role: "user",
+      parts: [{ text: prompt }],
+    });
+
+    const body: Record<string, unknown> = {
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents,
+    };
+
+    if (needsSearch) {
+      body.tools = [{ googleSearch: {} }];
+    }
+
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      },
+    );
+
+    if (!res.ok) {
+      const err = await res.text();
+      console.error("Direct Gemini error:", res.status, err);
+      throw new Error(`Gemini API error: ${res.status}`);
+    }
+
+    const json = await res.json();
+    return json.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
+  }
+
+  // 2. Fallback to Lovable AI Gateway when no custom key is present:
   const { generateChatCompletion } = await import("@lovable.dev/ai-gateway");
   const historyText = history.map((item) => `${item.role === "assistant" ? "Sammy" : "User"}: ${item.content}`).join("\n");
   const messages = [
@@ -383,6 +429,7 @@ async function generateAiContent(
   });
   return response.choices[0]?.message?.content ?? "";
 }
+
 
 async function generateAiContentShared(key: string | null, factory: () => Promise<string>): Promise<string> {
   if (!key) return factory();
