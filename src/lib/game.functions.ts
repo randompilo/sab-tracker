@@ -382,23 +382,30 @@ async function generateAiContent(
       parts: [{ text: prompt }],
     });
 
-    const body: Record<string, unknown> = {
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents,
+    const callGemini = async (withSearch: boolean) => {
+      const body: Record<string, unknown> = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents,
+      };
+      if (withSearch) {
+        body.tools = [{ googleSearch: {} }];
+      }
+      return fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        },
+      );
     };
 
-    if (needsSearch) {
-      body.tools = [{ googleSearch: {} }];
+    // Attempt with search grounding if needed; fall back to local wiki + database context if search hits quota
+    let res = await callGemini(needsSearch);
+    if (!res.ok && needsSearch) {
+      console.warn("Gemini search quota hit, answering from local wiki and database context");
+      res = await callGemini(false);
     }
-
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      },
-    );
 
     if (!res.ok) {
       const err = await res.text();
@@ -418,6 +425,18 @@ async function generateAiContent(
     {
       role: "user" as const,
       content: history.length
+        ? `Prior conversation:\n${historyText}\nCurrent question: ${prompt}`
+        : prompt,
+    },
+  ];
+  const response = await generateChatCompletion({
+    model: "google/gemini-3.8-flash",
+    ...(needsSearch ? { tools: [{ type: "google_search" }] } : {}),
+    messages,
+  });
+  return response.choices[0]?.message?.content ?? "";
+}
+
         ? `Prior conversation:\n${historyText}\nCurrent question: ${prompt}`
         : prompt,
     },
