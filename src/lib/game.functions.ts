@@ -429,7 +429,7 @@ async function generateAiContent(
         : prompt,
     },
   ];
-  const response = await generateChatCompletion({
+    const response = await generateChatCompletion({
     model: "google/gemini-3.8-flash",
     ...(needsSearch ? { tools: [{ type: "google_search" }] } : {}),
     messages,
@@ -437,10 +437,8 @@ async function generateAiContent(
   return response.choices[0]?.message?.content ?? "";
 }
 
-        ? `Prior conversation:\n${historyText}\nCurrent question: ${prompt}`
-        : prompt,
-    },
-  ];
+async function generateAiContentShared(key: string | null, factory: () => Promise<string>): Promise<string> {
+
   const response = await generateChatCompletion({
     model: "google/gemini-3.8-flash",
     ...(needsSearch ? { tools: [{ type: "google_search" }] } : {}),
